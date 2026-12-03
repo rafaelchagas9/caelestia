@@ -25,3 +25,10 @@ hl.config({
         hotspot_padding = 1,
     },
 })
+
+-- Wacom One via OpenTabletDriver (Artist Mode): pin the pen to the 4K TV
+-- instead of stretching across the whole 5760x2160 layout.
+hl.device({
+    name   = "opentabletdriver-virtual-artist-tablet",
+    output = "HDMI-A-1",
+})

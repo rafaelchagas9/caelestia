@@ -10,7 +10,7 @@ return {
     browser                    = "brave-origin-nightly",
     editor                     = "zeditor",
     fileExplorer               = "dolphin",
-    audioSettings              = "pavucontrol",
+    audioSettings              = "pwvucontrol",
 
     -- Touchpad
     touchpadDisableTyping      = true,
@@ -38,7 +38,7 @@ return {
     workspaceGaps              = 20,
     windowGapsIn               = 5,
     windowGapsOut              = 10,
-    singleWindowGapsOut        = 20,
+    singleWindowGapsOut        = 10,
 
     -- Window styling
     windowOpacity              = 1,

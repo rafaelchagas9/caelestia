@@ -170,6 +170,9 @@ hl.window_rule({ match = { class = "steam" }, rounding = 10 })
 -- Ueberzugpp
 hl.window_rule({ match = { class = "ueberzugpp_.*" }, float = true, no_initial_focus = true })
 
+-- Wine dialogs (centered so they can't spawn off-screen; untitled popups excluded)
+hl.window_rule({ match = { class = ".*\\.exe", float = true, title = ".+" }, center = true })
+
 -- Autodesk Fusion 360
 hl.window_rule({ match = { class = "fusion360.exe", title = "Fusion360|(Marking Menu)" }, no_blur = true })
 

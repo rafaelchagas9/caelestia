@@ -9,6 +9,16 @@ hl.on("hyprland.start", function()
     -- Input method
     hl.exec_cmd("fcitx5 -d")
 
+    -- Keep clipboard contents alive after the source program exits.
+    -- Wayland ties the selection to the owning client, so closing the app you
+    -- copied from empties the clipboard entirely; Remmina then advertises that
+    -- emptiness over RDP and Windows pastes a blank string until rdpclip.exe is
+    -- restarted. Must start before the cliphist watchers below.
+    -- Locally patched build: pauses while Remmina is focused (see
+    -- remmina-clip-guard), otherwise it overwrites text copied inside Windows.
+    hl.exec_cmd("~/.local/bin/wl-clip-persist-pausable --clipboard regular --ignore-event-on-error")
+    hl.exec_cmd("~/.local/bin/remmina-clip-guard")
+
     -- Clipboard history
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -26,6 +36,10 @@ hl.on("hyprland.start", function()
 
     -- Network tray indicator
     hl.exec_cmd("nm-applet --indicator")
+
+    -- OpenRGB
+    hl.exec_cmd("/usr/bin/openrgb --startminimized --profile dark --server --noautoconnect")
+
 
     -- Start shell
     hl.exec_cmd("caelestia shell -d")

@@ -59,6 +59,7 @@ if status is-interactive
     set -q XDG_CONFIG_HOME && set -l cConf $XDG_CONFIG_HOME/caelestia || set -l cConf $HOME/.config/caelestia
     source $cConf/user-config.fish 2> /dev/null
 
-    keychain --quiet --eval --agents ssh ~/.ssh/id_ed25519 | source
+    keychain --quiet --eval ~/.ssh/id_ed25519 | source
 end
 fish_add_path $HOME/.maestro/bin
+~/.local/bin/mise activate fish | source

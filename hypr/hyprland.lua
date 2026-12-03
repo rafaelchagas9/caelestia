@@ -65,7 +65,7 @@ hl.monitor({
     scale         = 1,
     cm            = "hdr",
     bitdepth      = 10,
-    sdrbrightness = 1.4,
+    sdrbrightness = 1.8,
     vrr           = 3
 })
 
@@ -75,7 +75,7 @@ hl.monitor({
     position      = "3840x0",
     scale         = 1,
     sdrbrightness = 1.2,
-    vrr           = 2
+    vrr           = 3
 })
 
 hl.config({
