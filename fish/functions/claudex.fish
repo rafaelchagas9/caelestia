@@ -1,0 +1,3 @@
+function claudex
+    env ANTHROPIC_BASE_URL=http://127.0.0.1:8317 ANTHROPIC_AUTH_TOKEN=69b271ac0a046ee646d666b51fef50f0f172cbff26267040cb4d991dd29423c3 'CLAUDE_CODE_SUBAGENT_MODEL=gpt-6-astra(medium)' CLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1 CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=3 ENABLE_TOOL_SEARCH=false claude --effort medium --model 'gpt-6-astra(medium)' $argv
+end

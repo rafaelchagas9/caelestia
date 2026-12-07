@@ -32,3 +32,12 @@ hl.device({
     name   = "opentabletdriver-virtual-artist-tablet",
     output = "HDMI-A-1",
 })
+
+-- SONiX keyboard's second USB interface (input1) reports KEY_UNKNOWN (240) as
+-- permanently held. Hyprland 0.57's keybind engine counts it as a held key, so
+-- modifier-only binds (tap Super -> launcher) never match. Real typing comes
+-- from input0 ("sonix-usb-device"), so binds from this interface aren't needed.
+hl.device({
+    name     = "sonix-usb-device-keyboard",
+    keybinds = false,
+})
